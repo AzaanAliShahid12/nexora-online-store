@@ -34,6 +34,11 @@ input:focus{border-color:#e91e7f}
 <div class="demo"><b>Demo accounts (semester project):</b><br>
 Customer: hanif@nexora.pk / Hanif@123<br>
 Admin: admin@nexora.pk / Admin@123</div>
+<p class="foot">New customer? <a href="#" id="showReg" style="color:#c2185b;font-weight:800">Create account</a></p>
+<form id="regForm" style="display:none"><label>Full name</label><input id="regName" placeholder="Your name">
+<label>Email</label><input id="regEmail" type="email" placeholder="you@example.com">
+<label>Password (min 6 characters)</label><input id="regPw" type="password" placeholder="Create password">
+<div class="err" id="regErr"></div><button class="btn" type="submit">Register & Login</button></form>
 <p class="foot">Nexora Online Store — Semester project by Hanif</p>
 </div>
 <script>
@@ -53,5 +58,17 @@ const u=USERS[email];
 if(!u||u.pw!==pw)return fail("Invalid email or password. Use a demo account shown below.");
 sessionStorage.setItem("nexoraUser",JSON.stringify({email:email,name:u.name,role:u.role}));
 location.replace("index.html");};
+const regUsers=JSON.parse(localStorage.getItem("nexoraUsers")||"{}");
+Object.assign(USERS,regUsers);
+document.getElementById("showReg").onclick=function(e){e.preventDefault();const f=document.getElementById("regForm");f.style.display=f.style.display==="none"?"block":"none"};
+document.getElementById("regForm").onsubmit=function(e){e.preventDefault();
+const name=document.getElementById("regName").value.trim(),email=document.getElementById("regEmail").value.trim().toLowerCase(),pw=document.getElementById("regPw").value,err=document.getElementById("regErr");
+function fail(m){err.textContent=m;err.style.display="block"}
+if(name.length<3)return fail("Enter your full name.");
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail("Enter a valid email.");
+if(pw.length<6)return fail("Password must be at least 6 characters.");
+if(USERS[email])return fail("Account already exists. Please login.");
+regUsers[email]={pw:pw,name:name,role:"Customer"};localStorage.setItem("nexoraUsers",JSON.stringify(regUsers));
+sessionStorage.setItem("nexoraUser",JSON.stringify({email:email,name:name,role:"Customer"}));location.replace("index.html");};
 </script>
 </body></html>
