@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — Nexora Online Store</title>
+<meta name="description" content="Login to Nexora Online Store. Semester project by Hanif.">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+body{min-height:100vh;background:linear-gradient(120deg,#3b0f4f,#e91e7f 55%,#ff8a3d);display:flex;align-items:center;justify-content:center;padding:24px;color:#241423}
+.card{background:#fff;border-radius:26px;box-shadow:0 24px 60px #0005;width:100%;max-width:430px;padding:38px 36px}
+.logo{font-size:34px;font-weight:900;text-align:center}.logo span{color:#e91e7f}
+.sub{text-align:center;color:#715a6e;margin:6px 0 26px}
+label{display:block;font-weight:700;margin:16px 0 6px;font-size:14px}
+input{width:100%;padding:13px 15px;border:2px solid #f3c6dd;border-radius:14px;font-size:15px;outline:none}
+input:focus{border-color:#e91e7f}
+.btn{width:100%;margin-top:24px;background:#e91e7f;color:#fff;padding:14px;border:0;border-radius:26px;font-weight:800;font-size:16px;cursor:pointer}
+.btn:hover{background:#c2185b}
+.err{display:none;background:#ffe3e3;color:#a00;border-radius:12px;padding:11px 14px;margin-top:16px;font-size:14px;font-weight:600}
+.demo{margin-top:24px;background:#fff0f7;border:1px dashed #e91e7f;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7}
+.demo b{color:#c2185b}
+.foot{text-align:center;color:#715a6e;font-size:13px;margin-top:20px}
+.show{float:right;font-size:13px;color:#c2185b;cursor:pointer;font-weight:700}
+</style></head>
+<body>
+<div class="card">
+<div class="logo">Nex<span>ora</span></div>
+<p class="sub">Welcome back — login to shop Beauty &amp; Kitchen essentials</p>
+<form id="loginForm" novalidate>
+<label for="email">Email address</label>
+<input id="email" type="email" placeholder="hanif@nexora.pk" autocomplete="username">
+<label for="password">Password <span class="show" id="togglePw">Show</span></label>
+<input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+<div class="err" id="err"></div>
+<button class="btn" type="submit">Login to Nexora Store</button>
+</form>
+<div class="demo"><b>Demo accounts (semester project):</b><br>
+Customer: hanif@nexora.pk / Hanif@123<br>
+Admin: admin@nexora.pk / Admin@123</div>
+<p class="foot">Nexora Online Store — Semester project by Hanif</p>
+</div>
+<script>
+const USERS={"hanif@nexora.pk":{pw:"Hanif@123",name:"Hanif",role:"Customer"},
+"admin@nexora.pk":{pw:"Admin@123",name:"Admin",role:"Admin"}};
+if(sessionStorage.getItem("nexoraUser"))location.replace("index.html");
+document.getElementById("togglePw").onclick=function(){const p=document.getElementById("password");
+p.type=p.type==="password"?"text":"password";this.textContent=p.type==="password"?"Show":"Hide"};
+document.getElementById("loginForm").onsubmit=function(e){e.preventDefault();
+const email=document.getElementById("email").value.trim().toLowerCase();
+const pw=document.getElementById("password").value;
+const err=document.getElementById("err");
+function fail(m){err.textContent=m;err.style.display="block"}
+if(!email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail("Please enter a valid email address.");
+if(!pw)return fail("Please enter your password.");
+const u=USERS[email];
+if(!u||u.pw!==pw)return fail("Invalid email or password. Use a demo account shown below.");
+sessionStorage.setItem("nexoraUser",JSON.stringify({email:email,name:u.name,role:u.role}));
+location.replace("index.html");};
+</script>
+</body></html>
