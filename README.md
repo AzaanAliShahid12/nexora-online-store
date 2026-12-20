@@ -1,6 +1,6 @@
 # Nexora Online Store
 
-Beauty & kitchen e-commerce semester project by **Azaan Ali Shahid (FA23-BCS-014), BSCS 7th (A)**.
+Beauty & kitchen e-commerce semester project by **Hanif. BSCS 7th (A)**.
 
 ## What is included
 - Professional storefront: hero, Beauty/Kitchen categories, search, filter, sort
