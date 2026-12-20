@@ -1,0 +1,50 @@
+NEXORA ONLINE STORE — WORDPRESS + WOOCOMMERCE SETUP GUIDE
+=========================================================
+
+Note: The live demo link is a self-contained demo store for marking.
+Use these steps to recreate the same store in real WordPress.
+
+1. HOSTING + WORDPRESS
+   - Buy/choose hosting with one-click WordPress (or use a free local
+     install: LocalWP / XAMPP for class demo, no card needed).
+   - Install WordPress, set site title "Nexora Online Store",
+     tagline "Beauty & Kitchen Essentials".
+
+2. THEME
+   - Appearance > Themes > Add New: install "Storefront" (WooCommerce
+     official) or "Astra". Activate it.
+   - Customize: logo text Nexora, primary colour #E91E7F, header menu
+     Home / Shop / Beauty / Kitchen / Contact.
+
+3. WOOCOMMERCE PLUGIN
+   - Plugins > Add New: install and activate "WooCommerce".
+   - Run setup wizard: store address Vehari, Pakistan; currency PKR;
+     product type Physical; payment Cash on Delivery ON.
+
+4. CATEGORIES
+   - Products > Categories: create "Beauty" and "Kitchen".
+
+5. IMPORT THE 10 PRODUCTS
+   - Products > Import > choose woocommerce-products.csv from this folder.
+   - Map columns automatically, tick "Update existing products" off,
+     Run the importer. All 10 products import with SKU, regular price,
+     sale price (the PKR rate), stock, category and description.
+   - Add a product image to each product (Products > edit > Product image).
+
+6. PAGES
+   - WooCommerce creates Shop, Cart, Checkout, My Account automatically.
+   - Create Home page with hero + featured products block, and Contact page.
+   - Settings > Reading: set Home as homepage.
+
+7. SHIPPING + PAYMENT FORMALITIES
+   - WooCommerce > Settings > Shipping: zone Pakistan, flat rate PKR 250,
+     free shipping over PKR 5,000.
+   - Payments: enable Cash on Delivery. Add bank transfer details only
+     if the teacher asks; never publish card details.
+   - Settings > General: timezone Asia/Karachi, currency PKR.
+
+8. GO LIVE CHECKLIST
+   - Permalinks: Settings > Permalinks > Post name (gives clean product
+     links like /product/vitamin-c-serum/).
+   - Test one full order with Cash on Delivery.
+   - Install backup + security plugin, enable SSL (https).

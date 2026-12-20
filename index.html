@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora Online Store — Beauty & Kitchen</title>
+<meta name="description" content="Nexora Online Store: beauty and kitchen products with prices in PKR, cart, wishlist and cash on delivery checkout. Semester project by Azaan Ali Shahid.">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}body{background:#fff7fb;color:#241423}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:0}
+.top{background:#2b1035;color:#fff;text-align:center;padding:8px;font-size:13px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:14px 5%;box-shadow:0 2px 18px #0001}
+.logo{font-size:28px;font-weight:900}.logo span{color:#e91e7f}nav{display:flex;gap:22px;font-weight:600}
+.icons button{background:#ffe3f1;padding:9px 14px;border-radius:20px;font-weight:700}
+.hero{margin:24px 5%;border-radius:28px;padding:56px 6%;color:#fff;background:linear-gradient(120deg,#3b0f4f,#e91e7f 55%,#ff8a3d);display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:52px;line-height:1.05}.hero p{margin:16px 0 24px;font-size:18px;opacity:.95}
+.btn{background:#fff;color:#c2185b;padding:13px 24px;border-radius:26px;font-weight:800;display:inline-block}
+.btn2{background:#2b1035;color:#fff;padding:13px 24px;border-radius:26px;font-weight:800}
+.heroCard{background:#ffffff22;border:1px solid #ffffff55;border-radius:22px;padding:24px}.heroCard b{font-size:34px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 5% 10px}.stat{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 20px #0001;text-align:center}.stat b{font-size:26px;color:#c2185b;display:block}
+section{padding:34px 5%}h2{font-size:34px;margin-bottom:8px}.sub{color:#715a6e;margin-bottom:22px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cat{border-radius:24px;padding:34px;color:#fff;min-height:180px}.cat.beauty{background:linear-gradient(120deg,#ad1457,#f48fb1)}.cat.kitchen{background:linear-gradient(120deg,#e65100,#ffb74d)}.cat h3{font-size:30px}.cat p{margin:10px 0 18px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.controls input,.controls select{padding:12px 16px;border:1px solid #e7c9da;border-radius:24px;background:#fff;font-size:15px}
+.chip{padding:11px 20px;border-radius:24px;background:#fff;border:1px solid #e7c9da;font-weight:700}.chip.on{background:#e91e7f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 24px #0001;display:flex;flex-direction:column}
+.visual{height:190px;display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
+.visual .init{font-size:64px;font-weight:900;text-shadow:0 4px 20px #0005}.visual .tag{position:absolute;top:14px;left:14px;background:#fff;color:#c2185b;padding:5px 11px;border-radius:16px;font-size:12px;font-weight:800}
+.visual .off{position:absolute;top:14px;right:14px;background:#2e7d32;color:#fff;padding:5px 11px;border-radius:16px;font-size:12px;font-weight:800}
+.body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}.body h3{font-size:19px}.desc{color:#715a6e;font-size:14px;flex:1}
+.meta{font-size:13px;color:#8a6d84}.price{font-size:22px;font-weight:900;color:#c2185b}.old{text-decoration:line-through;color:#999;font-size:15px;margin-left:8px}
+.row{display:flex;gap:9px}.add{flex:1;background:#e91e7f;color:#fff;padding:12px;border-radius:14px;font-weight:800}.wish{background:#ffe3f1;padding:12px 15px;border-radius:14px;font-size:17px}.wish.on{background:#e91e7f;color:#fff}
+.link{font-size:13px;color:#1565c0;word-break:break-all}
+.drawer{position:fixed;right:-430px;top:0;width:min(410px,94vw);height:100%;background:#fff;z-index:50;box-shadow:-8px 0 30px #0003;transition:.3s;padding:24px;overflow:auto}.drawer.open{right:0}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #f3dce8}.qty button{width:28px;height:28px;border-radius:50%;background:#ffe3f1;font-weight:900}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:60;padding:16px}.modal.open{display:flex}
+.box{background:#fff;border-radius:24px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:28px}.box input,.box textarea,.box select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #e7c9da;border-radius:12px}
+.close{float:right;background:#ffe3f1;width:36px;height:36px;border-radius:50%;font-weight:900}
+footer{background:#2b1035;color:#fff;padding:44px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px}footer p,footer a{opacity:.85;display:block;margin-top:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2b1035;color:#fff;padding:13px 22px;border-radius:24px;display:none;z-index:80}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr}.cats{grid-template-columns:1fr}nav{display:none}}
+</style></head><body>
+<div class="top">Free delivery in Pakistan on orders over PKR 5,000 &nbsp;•&nbsp; Cash on Delivery available</div>
+<header><a class="logo" href="#">Nex<span>ora</span></a>
+<nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#dashboard">Dashboard</a><a href="#contact">Contact</a></nav>
+<div class="icons"><button onclick="showWishlist()">♥ Wishlist (<span id="wishCount">0</span>)</button> <button onclick="openCart()">Cart (<span id="cartCount">0</span>)</button></div></header>
+
+<div class="hero" id="home"><div><h1>Beauty & Kitchen Essentials, One Store.</h1>
+<p>Nexora Online Store brings premium beauty care and smart kitchen products together — clear PKR rates, easy ordering and cash on delivery.</p>
+<a class="btn" href="#shop">Shop Now</a> <a class="btn2" href="#categories">View Categories</a></div>
+<div class="heroCard"><b>10</b><p>Curated products</p><hr style="margin:16px 0;opacity:.4"><b>2</b><p>Categories — Beauty & Kitchen</p><hr style="margin:16px 0;opacity:.4"><b>COD</b><p>Cash on Delivery checkout</p></div></div>
+
+<div class="stats">
+<div class="stat"><b>10</b>Products listed</div><div class="stat"><b>4.7★</b>Average rating</div>
+<div class="stat"><b>PKR 999+</b>Starting rate</div><div class="stat"><b>100%</b>Original products</div></div>
+
+<section id="categories"><h2>Shop by Category</h2><p class="sub">Two focused departments, five products each.</p>
+<div class="cats">
+<div class="cat beauty"><h3>Beauty</h3><p>Skincare, hair care and makeup essentials for everyday glow.</p><button class="btn" onclick="setCat('Beauty')">Shop Beauty</button></div>
+<div class="cat kitchen"><h3>Kitchen</h3><p>Smart cookware and appliances that make cooking faster and easier.</p><button class="btn" onclick="setCat('Kitchen')">Shop Kitchen</button></div>
+</div></section>
+
+<section id="shop"><h2>Our Products</h2><p class="sub">Exactly 10 products — every product has its own shareable link and PKR rate.</p>
+<div class="controls">
+<input id="search" placeholder="Search products..." oninput="render()">
+<button class="chip on" data-cat="All" onclick="setCat('All')">All</button>
+<button class="chip" data-cat="Beauty" onclick="setCat('Beauty')">Beauty</button>
+<button class="chip" data-cat="Kitchen" onclick="setCat('Kitchen')">Kitchen</button>
+<select id="sort" onchange="render()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Top Rated</option></select>
+</div><div class="grid" id="grid"></div></section>
+
+<section id="dashboard"><h2>Store Dashboard</h2><p class="sub">Semester demo summary — catalogue and order activity in this browser.</p>
+<div class="stats" style="margin:0">
+<div class="stat"><b id="dProducts">10</b>Total products</div><div class="stat"><b id="dStock">0</b>Units in stock</div>
+<div class="stat"><b id="dCart">PKR 0</b>Cart value</div><div class="stat"><b id="dOrders">0</b>Orders placed (demo)</div></div></section>
+
+<footer id="contact"><div><h3>Nexora Online Store</h3><p>Beauty & kitchen essentials for every home in Pakistan.</p><p>Semester project by Azaan Ali Shahid (FA23-BCS-014).</p></div>
+<div><h3>Quick Links</h3><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#dashboard">Dashboard</a></div>
+<div><h3>Contact</h3><p>Email: fa23-bcs-014@cuivehari.edu.pk</p><p>Vehari, Pakistan</p><p>Mon–Sat, 9am–8pm PKT</p></div>
+<div><h3>Newsletter</h3><p>Get offers and new product alerts.</p><form onsubmit="subscribe(event)"><input required type="email" placeholder="Your email" style="padding:11px;border-radius:12px;border:0;width:100%;margin:10px 0"><button class="btn">Subscribe</button></form></div>
+</footer>
+
+<div class="drawer" id="cartDrawer"><button class="close" onclick="closeCart()">×</button><h2>Your Cart</h2><div id="cartItems"></div>
+<p style="margin:16px 0">Delivery: <b id="delivery">PKR 0</b><br>Total: <b id="cartTotal" style="font-size:22px;color:#c2185b">PKR 0</b></p>
+<button class="btn2" style="width:100%" onclick="openCheckout()">Checkout — Cash on Delivery</button></div>
+
+<div class="modal" id="detailModal"><div class="box" id="detailBox"></div></div>
+<div class="modal" id="checkoutModal"><div class="box"><button class="close" onclick="closeModal('checkoutModal')">×</button>
+<h2>Checkout</h2><p class="sub">Cash on Delivery — pay when your order arrives.</p>
+<form onsubmit="placeOrder(event)">
+<label>Full name</label><input required id="coName" placeholder="Your name">
+<label>Phone</label><input required id="coPhone" placeholder="03xx xxxxxxx">
+<label>City</label><input required id="coCity" placeholder="City">
+<label>Complete address</label><textarea required id="coAddr" rows="3" placeholder="House, street, area"></textarea>
+<label>Payment method</label><select id="coPay"><option>Cash on Delivery</option><option>Bank Transfer (demo)</option></select>
+<p>Total payable: <b id="coTotal"></b></p><br><button class="btn2" style="width:100%">Place Order</button></form></div></div>
+<div class="modal" id="confirmModal"><div class="box" id="confirmBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+{id:1,slug:"vitamin-c-serum",name:"Vitamin C Brightening Serum",cat:"Beauty",price:2499,old:3299,rating:4.8,reviews:214,stock:42,grad:"linear-gradient(135deg,#f59e0b,#ec4899)",desc:"15% vitamin C serum for brighter, even-toned skin. 30ml dropper bottle, suitable for all skin types.",sku:"NX-B01"},
+{id:2,slug:"hydrating-moisturizer",name:"Hydrating Moisturizer Cream",cat:"Beauty",price:1899,old:2499,rating:4.7,reviews:168,stock:57,grad:"linear-gradient(135deg,#38bdf8,#818cf8)",desc:"72-hour deep hydration cream with hyaluronic acid and ceramides. Non-greasy daily moisturizer, 100ml.",sku:"NX-B02"},
+{id:3,slug:"matte-lipstick-set",name:"Matte Lipstick Set (6 Shades)",cat:"Beauty",price:1499,old:2199,rating:4.6,reviews:301,stock:80,grad:"linear-gradient(135deg,#e11d48,#fb7185)",desc:"Six long-lasting matte shades from nude to deep red. Smudge-proof, vitamin-E enriched formula.",sku:"NX-B03"},
+{id:4,slug:"argan-hair-oil",name:"Argan Hair Repair Oil",cat:"Beauty",price:1299,old:1799,rating:4.8,reviews:142,stock:65,grad:"linear-gradient(135deg,#b45309,#fbbf24)",desc:"Moroccan argan oil that repairs dry, frizzy hair and adds shine without heaviness. 100ml.",sku:"NX-B04"},
+{id:5,slug:"charcoal-face-mask",name:"Charcoal Detox Face Mask",cat:"Beauty",price:999,old:1399,rating:4.5,reviews:97,stock:90,grad:"linear-gradient(135deg,#334155,#64748b)",desc:"Activated charcoal clay mask that removes blackheads, oil and impurities. 150g jar.",sku:"NX-B05"},
+{id:6,slug:"nonstick-cookware-set",name:"Non-Stick Cookware Set (8 Pcs)",cat:"Kitchen",price:8999,old:12499,rating:4.9,reviews:186,stock:25,grad:"linear-gradient(135deg,#0f766e,#2dd4bf)",desc:"8-piece granite non-stick set: fry pans, cooking pots and glass lids. Gas and induction friendly.",sku:"NX-K01"},
+{id:7,slug:"electric-kettle",name:"Electric Kettle 1.8L Steel",cat:"Kitchen",price:3499,old:4599,rating:4.7,reviews:229,stock:48,grad:"linear-gradient(135deg,#475569,#94a3b8)",desc:"Fast-boil 1500W stainless steel kettle with auto shut-off and cordless 360° base. 1.8 litre.",sku:"NX-K02"},
+{id:8,slug:"air-fryer-5l",name:"Digital Air Fryer 5L",cat:"Kitchen",price:12999,old:16999,rating:4.8,reviews:154,stock:18,grad:"linear-gradient(135deg,#7c2d12,#ea580c)",desc:"5-litre digital air fryer with 8 presets, touch panel and 85% less oil cooking for the whole family.",sku:"NX-K03"},
+{id:9,slug:"chef-knife-set",name:"Chef Knife Set (6 Pcs + Block)",cat:"Kitchen",price:2999,old:3999,rating:4.6,reviews:88,stock:36,grad:"linear-gradient(135deg,#1e3a8a,#3b82f6)",desc:"Six high-carbon stainless knives with wooden block: chef, bread, utility, paring and scissors.",sku:"NX-K04"},
+{id:10,slug:"glass-storage-jars",name:"Glass Storage Jars Set (12 Pcs)",cat:"Kitchen",price:2199,old:2999,rating:4.7,reviews:121,stock:72,grad:"linear-gradient(135deg,#15803d,#4ade80)",desc:"12 airtight glass jars with bamboo lids for spices, pulses and dry food. Stackable, BPA-free.",sku:"NX-K05"}];
+let cat="All",cart=JSON.parse(localStorage.getItem("nexoraCart")||"{}"),wish=JSON.parse(localStorage.getItem("nexoraWish")||"[]"),orders=+localStorage.getItem("nexoraOrders")||0;
+const fmt=n=>"PKR "+n.toLocaleString("en-PK");
+const off=p=>Math.round((1-p.price/p.old)*100);
+function save(){localStorage.setItem("nexoraCart",JSON.stringify(cart));localStorage.setItem("nexoraWish",JSON.stringify(wish));localStorage.setItem("nexoraOrders",orders)}
+function toast(m){let t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function setCat(c){cat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.cat===c));render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+function render(){let q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("sort").value;
+let list=PRODUCTS.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+" "+p.desc).toLowerCase().includes(q));
+if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);if(s==="rating")list.sort((a,b)=>b.rating-a.rating);
+document.getElementById("grid").innerHTML=list.length?list.map(p=>`
+<article class="card"><a href="#product/${p.slug}"><div class="visual" style="background:${p.grad}"><span class="tag">${p.cat}</span><span class="off">-${off(p)}%</span><span class="init">${p.name[0]}</span></div></a>
+<div class="body"><h3><a href="#product/${p.slug}">${p.name}</a></h3><p class="desc">${p.desc}</p>
+<p class="meta">★ ${p.rating} (${p.reviews} reviews) • ${p.stock} in stock • SKU ${p.sku}</p>
+<p><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span></p>
+<a class="link" href="#product/${p.slug}">nexora…/#product/${p.slug}</a>
+<div class="row"><button class="add" onclick="addCart(${p.id})">Add to Cart</button>
+<button class="wish ${wish.includes(p.id)?"on":""}" onclick="toggleWish(${p.id})" title="Wishlist">♥</button></div></div></article>`).join("")
+:"<p>No products match your search.</p>";updateCounts()}
+function cartList(){return Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q}))}
+function totals(){let sub=cartList().reduce((a,x)=>a+x.p.price*x.q,0),del=sub===0||sub>=5000?0:250;return{sub,del,total:sub+del}}
+function updateCounts(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+document.getElementById("wishCount").textContent=wish.length;
+document.getElementById("dStock").textContent=PRODUCTS.reduce((a,p)=>a+p.stock,0);
+document.getElementById("dCart").textContent=fmt(totals().sub);document.getElementById("dOrders").textContent=orders;save()}
+function addCart(id){cart[id]=(cart[id]||0)+1;updateCounts();toast("Added to cart: "+PRODUCTS.find(p=>p.id===id).name)}
+function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];render();toast(wish.includes(id)?"Added to wishlist":"Removed from wishlist")}
+function showWishlist(){if(!wish.length)return toast("Wishlist is empty");cat="All";document.getElementById("search").value="";
+document.getElementById("grid").innerHTML="";let keep=PRODUCTS.filter(p=>wish.includes(p.id));
+render();toast("Wishlist: "+keep.map(p=>p.name).join(", "));document.getElementById("shop").scrollIntoView()}
+function openCart(){let t=totals();document.getElementById("cartItems").innerHTML=cartList().length?cartList().map(({p,q})=>`
+<div class="ci"><div><b>${p.name}</b><br>${fmt(p.price)} × ${q}<br><b>${fmt(p.price*q)}</b></div>
+<div class="qty"><button onclick="chg(${p.id},-1)">−</button> ${q} <button onclick="chg(${p.id},1)">+</button><br><button onclick="chg(${p.id},-999)" style="background:none;color:#c2185b">Remove</button></div></div>`).join(""):"<p style='padding:18px 0'>Your cart is empty.</p>";
+document.getElementById("delivery").textContent=t.del?fmt(t.del):"FREE";document.getElementById("cartTotal").textContent=fmt(t.total);
+document.getElementById("cartDrawer").classList.add("open")}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open")}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCounts();openCart()}
+function openCheckout(){if(!Object.keys(cart).length)return toast("Cart is empty");closeCart();
+document.getElementById("coTotal").textContent=fmt(totals().total);document.getElementById("checkoutModal").classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function placeOrder(e){e.preventDefault();let t=totals(),oid="NX-"+Date.now().toString().slice(-6);orders++;
+let items=cartList().map(({p,q})=>`<li>${p.name} × ${q} — ${fmt(p.price*q)}</li>`).join("");
+document.getElementById("confirmBox").innerHTML=`<button class="close" onclick="closeModal('confirmModal')">×</button>
+<h2>Order Confirmed</h2><p class="sub">Thank you, ${document.getElementById("coName").value}. Your demo order <b>${oid}</b> is placed.</p>
+<ul style="margin:14px 20px">${items}</ul><p>Delivery: ${t.del?fmt(t.del):"FREE"}<br>Total payable on delivery: <b>${fmt(t.total)}</b></p>
+<p style="margin-top:12px">Deliver to: ${document.getElementById("coAddr").value}, ${document.getElementById("coCity").value} • ${document.getElementById("coPhone").value}</p>`;
+cart={};updateCounts();closeModal("checkoutModal");document.getElementById("confirmModal").classList.add("open")}
+function subscribe(e){e.preventDefault();toast("Subscribed to Nexora newsletter");e.target.reset()}
+function route(){let m=location.hash.match(/^#product\/(.+)$/);if(!m){closeModal("detailModal");return}
+let p=PRODUCTS.find(x=>x.slug===m[1]);if(!p)return;
+document.getElementById("detailBox").innerHTML=`<button class="close" onclick="location.hash='shop'">×</button>
+<div class="visual" style="background:${p.grad};border-radius:18px;height:240px"><span class="tag">${p.cat}</span><span class="off">-${off(p)}%</span><span class="init">${p.name[0]}</span></div>
+<h2 style="margin-top:18px">${p.name}</h2><p class="meta">★ ${p.rating} (${p.reviews} reviews) • SKU ${p.sku} • ${p.stock} in stock</p>
+<p style="margin:14px 0">${p.desc}</p><p><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span></p>
+<p class="link" style="margin:12px 0">Product link: ${location.origin}${location.pathname}#product/${p.slug}</p>
+<div class="row"><button class="add" onclick="addCart(${p.id})">Add to Cart</button>
+<button class="wish ${wish.includes(p.id)?"on":""}" onclick="toggleWish(${p.id});route()">♥</button>
+<button class="btn2" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Product link copied')">Copy Link</button></div>`;
+document.getElementById("detailModal").classList.add("open")}
+window.addEventListener("hashchange",route);render();route();
+</script></body></html>
