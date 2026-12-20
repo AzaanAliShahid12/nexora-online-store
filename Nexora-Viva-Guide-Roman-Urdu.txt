@@ -1,0 +1,64 @@
+NEXORA ONLINE STORE — RUN, DEMO AUR VIVA GUIDE (Roman Urdu)
+============================================================
+Student: M Hanif, Reg# SP23-BCS-002
+
+LOGIN LINK (teacher ko yehi bhejna hai, pehle login khule ga):
+https://azaanalishahid12.github.io/nexora-online-store/login.html
+DEMO LOGIN: hanif@nexora.pk / Hanif@123
+ADMIN LOGIN: admin@nexora.pk / Admin@123
+STORE LINK (login ke baad khulta hai):
+https://azaanalishahid12.github.io/nexora-online-store/
+
+EK BAAT SAAF SAMAJH LO:
+Live link demo store hai. Asal WordPress ke liye zip mein wordpress/
+folder hai: WooCommerce CSV (10 products) aur setup guide. Teacher
+pooche to kehna: "Store WordPress + WooCommerce par design kiya hai,
+products CSV se import ho jate hain; live demo marking ke liye hai."
+Ye mat kehna ke live link WordPress hosting par hai. Card/JazzCash/
+EasyPaisa simulated hain, asal paisay nahi katte.
+
+DEMO KI TARTIB (complete operation):
+1. Login link kholo, hanif@nexora.pk / Hanif@123 se login.
+2. Beauty (5) aur Kitchen (5) categories, search "kettle", price filter, sort.
+3. Product kholo: quantity selector, reviews, related products, Copy Link.
+4. ADD TO CART COMPLETE: quantity choose karke add karo; cart mein
+   + / - , direct quantity, Remove, Save for later, Clear cart dikhao.
+5. Coupon lagao: NEXORA10 (10% poora cart), BEAUTY15 (15% beauty),
+   KITCHEN20 (20% kitchen). Subtotal, discount, delivery, grand total.
+   Delivery: PKR 5,000+ (discount ke baad) FREE, warna PKR 250.
+6. Stock se zyada quantity lagao — system rok dega (validation).
+7. Checkout: ghalat phone par error dikhao, phir sahi details,
+   JazzCash select karke order place karo — confirmation + order number.
+8. My Orders: tracking (Placed > Confirmed > Shipped > Delivered),
+   Cancel order (stock wapas), Reorder.
+9. Wishlist se Move to Cart, Profile save, Register new account.
+10. Logout, admin@nexora.pk / Admin@123 se login: Admin Panel —
+    product add/edit/delete, inventory, revenue, order status change.
+11. FAQ/policies, contact, newsletter, toasts dikhao.
+
+COUPON TEST JO VERIFY KIYA GAYA:
+Serum x2 + Kettle = Subtotal PKR 8,497, BEAUTY15 discount PKR 750,
+Delivery FREE, Grand Total PKR 7,747.
+
+VIVA ONE-LINE JAWAB:
+- Project? "Nexora beauty aur kitchen ka online store hai, 10 products
+  rates aur links ke saath, complete cart aur order system ke saath."
+- WordPress kyun? "WordPress + WooCommerce sab se zyada istemal hone
+  wala open-source e-commerce system hai."
+- Cart operation? "Quantity selector, increase/decrease/remove/clear,
+  save-for-later, coupon, delivery aur grand total — sab working hai."
+- Coupons? "NEXORA10 poore cart par, BEAUTY15 beauty par, KITCHEN20
+  kitchen par discount deta hai, ek order par ek coupon."
+- Payment? "COD asal method hai; Card/JazzCash/EasyPaisa demo mein
+  simulated hain."
+- Order tracking? "Placed, Confirmed, Shipped, Delivered steps hain;
+  admin status change karta hai, customer cancel bhi kar sakta hai."
+- Data kahan save hota hai? "Demo mein browser localStorage mein;
+  WordPress mein WooCommerce database mein."
+- Admin kya kar sakta hai? "Products add/edit/delete, inventory aur
+  orders manage kar sakta hai."
+- Limitation? "Real payment gateway, courier aur WordPress hosting
+  future work hai."
+
+SCREENSHOTS: Report mein 8 asal screenshots lagay hue hain (login,
+home, products, detail, cart with coupon, checkout, admin, orders).

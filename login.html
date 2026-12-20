@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Login — Nexora Online Store</title>
-<meta name="description" content="Login to Nexora Online Store. Semester project by Hanif.">
+<meta name="description" content="Login to Nexora Online Store. Semester project by M Hanif (SP23-BCS-002).">
 <style>
 *{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
 body{min-height:100vh;background:linear-gradient(120deg,#3b0f4f,#e91e7f 55%,#ff8a3d);display:flex;align-items:center;justify-content:center;padding:24px;color:#241423}
@@ -39,10 +39,10 @@ Admin: admin@nexora.pk / Admin@123</div>
 <label>Email</label><input id="regEmail" type="email" placeholder="you@example.com">
 <label>Password (min 6 characters)</label><input id="regPw" type="password" placeholder="Create password">
 <div class="err" id="regErr"></div><button class="btn" type="submit">Register & Login</button></form>
-<p class="foot">Nexora Online Store — Semester project by Hanif</p>
+<p class="foot">Nexora Online Store — Semester project by M Hanif (SP23-BCS-002)</p>
 </div>
 <script>
-const USERS={"hanif@nexora.pk":{pw:"Hanif@123",name:"Hanif",role:"Customer"},
+const USERS={"hanif@nexora.pk":{pw:"Hanif@123",name:"M Hanif",role:"Customer"},
 "admin@nexora.pk":{pw:"Admin@123",name:"Admin",role:"Admin"}};
 if(sessionStorage.getItem("nexoraUser"))location.replace("index.html");
 document.getElementById("togglePw").onclick=function(){const p=document.getElementById("password");
